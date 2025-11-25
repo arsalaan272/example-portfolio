@@ -1,0 +1,354 @@
+<!-- Save this as index.html and open in a browser -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Arsal — Portfolio</title>
+  <style>
+    /* ---------- Reset & base ---------- */
+    :root{
+      --bg: #0f1724;
+      --card: #0b1220;
+      --muted: #9aa4b2;
+      --accent: #6ee7b7;
+      --glass: rgba(255,255,255,0.03);
+      --radius: 12px;
+      --max-width: 1000px;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      background: linear-gradient(180deg,#071022 0%, #071629 60%);
+      color:#e6eef6;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      padding:32px 16px;
+      display:flex;
+      justify-content:center;
+      font-size:16px;
+    }
+    .container{
+      width:100%;
+      max-width:var(--max-width);
+    }
+    a{color:var(--accent); text-decoration:none}
+    a:hover{text-decoration:underline}
+
+    /* ---------- Header ---------- */
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      margin-bottom:28px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    .logo{
+      width:52px;height:52px;border-radius:12px;
+      background:linear-gradient(135deg,#10b981,#06b6d4);
+      display:grid;place-items:center;font-weight:700;color:#042027;
+      box-shadow: 0 6px 18px rgba(6,11,18,0.6);
+      font-size:18px;
+    }
+    .brand h1{font-size:18px}
+    nav{display:flex;gap:12px;align-items:center}
+    nav button, nav a{
+      background:transparent;border:1px solid transparent;padding:8px 12px;border-radius:10px;color:var(--muted);
+      font-size:14px;
+    }
+    nav button:hover, nav a:hover{color:#fff;border-color:rgba(255,255,255,0.06)}
+
+    /* ---------- Hero ---------- */
+    .hero{
+      display:grid;
+      grid-template-columns:1fr 340px;
+      gap:20px;
+      align-items:center;
+      margin-bottom:28px;
+    }
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:var(--radius);
+      padding:20px;
+      box-shadow: 0 8px 30px rgba(2,6,12,0.55);
+      border:1px solid rgba(255,255,255,0.03);
+    }
+    .about h2{margin-bottom:8px}
+    .about p{color:var(--muted)}
+    .skills{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+    .chip{
+      padding:8px 10px;border-radius:999px;background:var(--glass);font-size:13px;color:var(--muted);
+      border:1px solid rgba(255,255,255,0.02)
+    }
+
+    /* ---------- Profile card ---------- */
+    .profile{
+      text-align:center;padding:22px;
+    }
+    .avatar{
+      width:110px;height:110px;border-radius:20px;margin:0 auto 12px;
+      background:linear-gradient(135deg,#2563eb,#7c3aed);
+      display:grid;place-items:center;font-weight:700;font-size:36px;color:#fff;
+      box-shadow: 0 8px 20px rgba(8,10,20,0.6)
+    }
+    .profile h3{margin-bottom:6px}
+    .profile p{color:var(--muted);font-size:14px;margin-bottom:12px}
+
+    /* ---------- Projects ---------- */
+    .section-title{margin:30px 0 12px;font-size:18px}
+    .projects-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+      gap:16px;
+    }
+    .project{
+      padding:14px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));
+      border:1px solid rgba(255,255,255,0.03);
+    }
+    .project h4{margin-bottom:6px}
+    .project p{color:var(--muted);font-size:14px;margin-bottom:12px}
+    .project a{font-weight:600;font-size:13px}
+
+    /* ---------- Contact ---------- */
+    .contact-grid{
+      display:grid;grid-template-columns:1fr 320px;gap:16px;margin-top:18px;
+    }
+    form label{display:block;font-size:13px;margin-bottom:6px;color:var(--muted)}
+    input[type="text"],input[type="email"],textarea{
+      width:100%;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);
+      background:transparent;color:inherit;font-size:14px;margin-bottom:12px;
+      outline:none;
+    }
+    button.primary{
+      background:linear-gradient(90deg,#06b6d4,#10b981);border:none;padding:10px 14px;border-radius:10px;font-weight:700;
+      cursor:pointer;color:#042027;
+    }
+    .contact-info{padding:18px;border-radius:12px}
+
+    /* ---------- Footer ---------- */
+    footer{margin-top:28px;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;align-items:center}
+
+    /* ---------- Responsiveness ---------- */
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr}
+      .contact-grid{grid-template-columns:1fr}
+    }
+
+    /* ---------- small helpers ---------- */
+    .muted{color:var(--muted)}
+    .row{display:flex;gap:8px;align-items:center}
+    .icon{width:18px;height:18px;display:inline-block;opacity:0.9}
+    .sr-only{position:absolute;left:-9999px}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">AR</div>
+        <div>
+          <h1>Arsal — Web Developer</h1>
+          <div class="muted" style="font-size:13px">HTML • CSS • JavaScript</div>
+        </div>
+      </div>
+
+      <nav>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+        <button id="themeToggle" title="Toggle simple theme">Toggle Theme</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="card about">
+          <h2>Hi, I'm Arsal 👋</h2>
+          <p>I build clean and simple websites. I like writing JavaScript, solving problems, and learning new things every day.</p>
+
+          <div class="skills">
+            <div class="chip">HTML</div>
+            <div class="chip">CSS</div>
+            <div class="chip">JavaScript</div>
+            <div class="chip">Responsive Design</div>
+            <div class="chip">Vanilla JS</div>
+          </div>
+
+          <div style="margin-top:16px">
+            <h3 style="margin-bottom:8px">Quick links</h3>
+            <div class="row">
+              <a href="#" id="downloadResume">Download Resume</a>
+              <span class="muted">•</span>
+              <a href="#projects">See Projects</a>
+            </div>
+          </div>
+        </div>
+
+        <aside class="card profile">
+          <div class="avatar">AR</div>
+          <h3>Arsal</h3>
+          <p class="muted">Frontend Developer • Learner</p>
+          <div style="display:flex;gap:8px;justify-content:center">
+            <a href="#" aria-label="github" title="GitHub">GitHub</a>
+            <a href="#" aria-label="linkedin" title="LinkedIn">LinkedIn</a>
+          </div>
+        </aside>
+      </section>
+
+      <section id="projects">
+        <h2 class="section-title">Projects</h2>
+        <div class="projects-grid">
+          <article class="project">
+            <h4>Task Manager WebApp</h4>
+            <p class="muted">A simple to-do and task manager built with vanilla JS. Features local storage and status filters.</p>
+            <a href="#" target="_blank">View demo</a>
+          </article>
+
+          <article class="project">
+            <h4>BCA Employee Management</h4>
+            <p class="muted">A project with admin and employee roles, task assignments and status tracking.</p>
+            <a href="#" target="_blank">View repo</a>
+          </article>
+
+          <article class="project">
+            <h4>Portfolio Template</h4>
+            <p class="muted">This very portfolio: single-file, responsive, and easy to edit.</p>
+            <a href="#" target="_blank">Use code</a>
+          </article>
+        </div>
+      </section>
+
+      <section id="contact" style="margin-top:18px">
+        <h2 class="section-title">Contact</h2>
+        <div class="contact-grid">
+          <form class="card" id="contactForm" onsubmit="return false;">
+            <label for="name">Your name</label>
+            <input id="name" type="text" placeholder="Your name" required>
+
+            <label for="email">Email</label>
+            <input id="email" type="email" placeholder="you@example.com" required>
+
+            <label for="message">Message</label>
+            <textarea id="message" rows="5" placeholder="Write your message..." required></textarea>
+
+            <button class="primary" id="sendBtn">Send Message</button>
+            <div id="formResult" class="muted" style="margin-top:10px;font-size:13px"></div>
+          </form>
+
+          <div class="card contact-info">
+            <h4>Contact Info</h4>
+            <p class="muted">Email: <a href="mailto:arsal@example.com">arsal@example.com</a></p>
+            <p class="muted">Location: India</p>
+            <div style="margin-top:10px">
+              <strong>Want to see my code?</strong>
+              <p class="muted" style="margin-top:6px">I keep my projects on GitHub.</p>
+              <a href="#" target="_blank">GitHub profile</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <div>&copy; <span id="year"></span> Arsal</div>
+        <div class="muted">Made with ❤️ • Vanilla HTML/CSS/JS</div>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    // Simple JavaScript to add small interactions.
+    // 1) Fill the current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // 2) Theme toggle (simple): adds a light theme by toggling CSS variables
+    const themeToggle = document.getElementById('themeToggle');
+    let light = false;
+    themeToggle.addEventListener('click', () => {
+      light = !light;
+      if (light) {
+        document.documentElement.style.setProperty('--bg','#f7fafc');
+        document.documentElement.style.setProperty('--card','#ffffff');
+        document.documentElement.style.setProperty('--muted','#475569');
+        document.documentElement.style.setProperty('--accent','#0ea5a2');
+        document.documentElement.style.setProperty('--glass','rgba(2,6,23,0.03)');
+        document.body.style.background = 'linear-gradient(180deg,#f8fafc,#eef2ff)';
+        document.body.style.color = '#0b1220';
+        themeToggle.textContent = 'Dark Theme';
+      } else {
+        document.documentElement.style.removeProperty('--bg');
+        document.documentElement.style.removeProperty('--card');
+        document.documentElement.style.removeProperty('--muted');
+        document.documentElement.style.removeProperty('--accent');
+        document.documentElement.style.removeProperty('--glass');
+        document.body.style.background = 'linear-gradient(180deg,#071022,#071629)';
+        document.body.style.color = '#e6eef6';
+        themeToggle.textContent = 'Toggle Theme';
+      }
+    });
+
+    // 3) Contact form: simple front-end validation and fake send (no real email)
+    const form = document.getElementById('contactForm');
+    const sendBtn = document.getElementById('sendBtn');
+    const result = document.getElementById('formResult');
+
+    sendBtn.addEventListener('click', () => {
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      if (!name || !email || !message) {
+        result.textContent = 'Please fill all fields.';
+        return;
+      }
+      // Basic email regex (simple)
+      const emailRegex = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;
+      if (!emailRegex.test(email)) {
+        result.textContent = 'Enter a valid email.';
+        return;
+      }
+      // Show success message (in real use, send to server or service)
+      result.style.color = 'green';
+      result.textContent = 'Message ready to send (demo). Thank you, ' + name + '!';
+      // Optionally clear form after send
+      setTimeout(() => {
+        result.textContent = '';
+        result.style.color = '';
+        form.reset();
+      }, 2200);
+    });
+
+    // 4) Download resume link (demo): triggers a small text file download
+    const dl = document.getElementById('downloadResume');
+    dl.addEventListener('click', (e) => {
+      e.preventDefault();
+      const content = "Arsal - Resume\\nEmail: arsal@example.com\\nSkills: HTML, CSS, JavaScript";
+      const blob = new Blob([content], {type: 'text/plain'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Arsal_Resume.txt';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    // Simple smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', function(e){
+        const targetId = this.getAttribute('href').slice(1);
+        if (!targetId) return;
+        e.preventDefault();
+        const target = document.getElementById(targetId);
+        if (target) target.scrollIntoView({behavior:'smooth', block:'start'});
+      });
+    });
+
+  </script>
+</body>
+</html>
